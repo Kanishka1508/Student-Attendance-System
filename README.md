@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # 🎓 Student Attendance System
+=======
+# Student Attendance Tracker
+>>>>>>> e6f39ec (Docker updates)
 
 **A Role-Based Student Attendance Management Platform**
 
@@ -167,6 +171,7 @@ Alternatively, configure a locally installed PostgreSQL instance.
 
 ### 4. Backend Setup
 
+<<<<<<< HEAD
 Create a Python virtual environment:
 
 ```powershell
@@ -271,3 +276,6 @@ By providing dedicated dashboards for administrators, teachers, and students, th
 **Kanishka**
 
 ---
+=======
+The schema is created on API startup for a new database. For a containerized deployment, configure `POSTGRES_PASSWORD`, `JWT_SECRET_KEY`, `PGADMIN_DEFAULT_EMAIL`, and `PGADMIN_DEFAULT_PASSWORD` in `.env`, then run `docker compose up --build -d`. Open the app at `http://localhost:5173`, API docs at `http://localhost:8000/docs`, and pgAdmin at `http://localhost:5050`. Create an administrator with `docker compose exec api python -m app.cli`. In pgAdmin, register a server using host `db`, port `5432`, database `attendance`, and username `attendance`; use the `POSTGRES_PASSWORD` from `.env`. The database and pgAdmin ports are bound to localhost only. Use managed PostgreSQL backups and a migration tool such as Alembic before production schema evolution. For production, deploy the frontend and API over HTTPS, use a dedicated database role and strong secret key, and restrict network access to PostgreSQL.
+>>>>>>> e6f39ec (Docker updates)
