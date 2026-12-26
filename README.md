@@ -1,66 +1,273 @@
-<<<<<<< HEAD
-# Student Attendance Tracker
+# 🎓 Student Attendance System
 
-A role-based attendance management application built with React, TypeScript, Tailwind CSS, FastAPI, and PostgreSQL. The application uses persisted database records; it does not seed demo users or attendance data.
+**A Role-Based Student Attendance Management Platform**
 
-## Requirements
+Student Attendance System is a web-based application designed to simplify attendance management for educational institutions. It provides a centralized platform where administrators, teachers, and students can manage, record, monitor, and track attendance efficiently.
+
+Built with **React, TypeScript, FastAPI, and PostgreSQL**, the application focuses on secure authentication, role-based access, and streamlined attendance workflows.
+
+---
+
+## ✨ Features
+
+### 🔐 Authentication & Authorization
+- Secure user login and authentication.
+- JWT-based authentication.
+- Password hashing using Argon2.
+- Role-based access control.
+- Protected application routes and APIs.
+
+### 👨‍💼 Admin Dashboard
+- Manage students and teachers.
+- Create and manage classes.
+- Manage user accounts and roles.
+- Monitor attendance records.
+- Generate attendance reports.
+- Export attendance data to CSV and Excel.
+
+### 👨‍🏫 Teacher Dashboard
+- View assigned classes.
+- Access student lists.
+- Mark and manage student attendance.
+- Track attendance records.
+- View class attendance reports.
+
+### 🎓 Student Dashboard
+- View personal attendance records.
+- Monitor attendance percentage.
+- Track attendance history.
+- Access individual attendance reports.
+
+### 📊 Attendance Management
+- Daily attendance tracking.
+- Centralized attendance records.
+- Class-wise attendance monitoring.
+- Attendance reporting and export.
+- PostgreSQL database integration.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| Authentication | JWT |
+| Password Security | Argon2 |
+| API Documentation | Swagger / OpenAPI |
+| Containerization | Docker, Docker Compose |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                 STUDENT ATTENDANCE SYSTEM
+                            |
+              +-------------+-------------+
+              |                           |
+          FRONTEND                    BACKEND
+              |                           |
+       React + TypeScript              FastAPI
+              |                           |
+       Tailwind CSS                Authentication
+              |                    Business Logic
+              |                    Role-Based Access
+              |                           |
+              +---------- REST API -------+
+                                          |
+                                      PostgreSQL
+                                          |
+                               Attendance & User Data
+```
+
+---
+
+## 👥 User Roles
+
+| Role | Responsibilities |
+|---|---|
+| Admin | User, student, teacher, class, and attendance management |
+| Teacher | View assigned classes and mark attendance |
+| Student | View personal attendance records and reports |
+
+---
+
+## 📁 Project Structure
+
+```text
+Student-Attendance-System/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── .env.example
+│
+├── backend/
+│   ├── app/
+│   └── requirements.txt
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+Make sure the following tools are installed:
 
 - Node.js 20+
 - Python 3.11+
-- Docker Desktop or a PostgreSQL 14+ instance
+- PostgreSQL 14+
+- npm
+- Docker Desktop (optional)
 
-## Local setup
+### 1. Clone the Repository
 
-1. Use `.env.example` as a template for `.env`. If `.env` already exists, preserve unrelated values and update the required settings: set unique long random values for `JWT_SECRET_KEY` and `POSTGRES_PASSWORD`. When running the API outside Docker, set the password in `DATABASE_URL` to match `POSTGRES_PASSWORD`. Keep `.env` private.
-2. Start PostgreSQL: `docker compose up -d db`
-3. Install the API dependencies and create the first administrator:
+```bash
+git clone https://github.com/Kanishka1508/Student-Attendance-System.git
 
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r backend\requirements.txt
-   py -m app.cli
-   ```
+cd Student-Attendance-System
+```
 
-   Run the last command with `PYTHONPATH=backend` set, for example:
+### 2. Configure Environment Variables
 
-   ```powershell
-   $env:PYTHONPATH = "backend"
-   py -m app.cli
-   ```
+Create your environment file from the example:
 
-4. Start the API from the project root:
+```powershell
+Copy-Item .env.example .env
+```
 
-   ```powershell
-   $env:PYTHONPATH = "backend"
-   py -m uvicorn app.main:app --reload --app-dir backend
-   ```
+Update the required configuration:
 
-   The API is at `http://localhost:8000`; interactive API documentation is at `/docs`.
-5. In a second terminal, install and start the frontend:
+- PostgreSQL connection URL.
+- JWT secret key.
+- Application security settings.
 
-   ```powershell
-   cd frontend
-   npm install
-   Copy-Item .env.example .env
-   npm run dev
-   ```
+For frontend configuration, use the environment example provided inside the `frontend/` directory.
 
-## First-use flow
+### 3. Start the Database
 
-Sign in as the administrator created by `python -m app.cli`. Add teacher and student accounts in **Users**, set up classes and teacher assignments in **Classes**, then add student records and select their login accounts from the student form. Teachers can mark attendance for their assigned classes. Students see only their own records after their login account is linked to their student record.
+If using Docker:
 
-The API uses bearer JWT access tokens. Passwords are hashed with Argon2; account creation is administrator-only. Role restrictions are enforced in the API as well as reflected in the frontend navigation. Configure `FRONTEND_ORIGINS` for the deployed frontend URL and `VITE_API_URL` for the deployed API URL.
+```bash
+docker compose up -d db
+```
 
-## API and records
+Alternatively, configure a locally installed PostgreSQL instance.
 
-- `POST /auth/token`, `GET /auth/me`, `GET /dashboard`
-- `/users`, `/students`, and `/classes` for account, student, and class administration
-- `GET/PUT /attendance/classes/{class_id}` for class attendance
-- `GET /attendance/me` and `GET /reports/attendance` for personal and filtered records
-- `GET /reports/attendance/export?format=csv|xlsx` for downloads
+### 4. Backend Setup
 
-The schema is created on API startup for a new database. For a containerized deployment, run `docker compose up --build -d`, create the first admin with `docker compose exec api python -m app.cli`, and open `http://localhost:5173`. The database port is bound to localhost only. Use managed PostgreSQL backups and a migration tool such as Alembic before production schema evolution. For production, deploy the frontend and API over HTTPS, use a dedicated database role and strong secret key, and restrict network access to PostgreSQL.
-=======
-# Student-Attendance-System
->>>>>>> origin/main
+Create a Python virtual environment:
+
+```powershell
+py -m venv .venv
+```
+
+Activate the environment:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```powershell
+pip install -r backend\requirements.txt
+```
+
+Configure the Python application path:
+
+```powershell
+$env:PYTHONPATH = "backend"
+```
+
+Create the initial administrator account:
+
+```powershell
+py -m app.cli
+```
+
+Start the FastAPI server:
+
+```powershell
+py -m uvicorn app.main:app --reload --app-dir backend
+```
+
+Backend URL:
+
+http://localhost:8000
+
+API Documentation:
+
+http://localhost:8000/docs
+
+### 5. Frontend Setup
+
+Open a new terminal:
+
+```powershell
+cd frontend
+npm install
+```
+
+Configure the frontend environment variables using its `.env.example` file.
+
+Start the development server:
+
+```powershell
+npm run dev
+```
+
+Frontend URL:
+
+http://localhost:5173
+
+---
+
+## 🔌 API Documentation
+
+The backend provides REST APIs for authentication, user management, student and teacher management, classes, and attendance operations.
+
+Interactive API documentation is available through FastAPI Swagger:
+
+**http://localhost:8000/docs**
+
+---
+
+## 🔒 Security
+
+Security is an important part of the application.
+
+- JWT-based authentication.
+- Argon2 password hashing.
+- Role-based API authorization.
+- Protected frontend routes.
+- Environment-based configuration.
+- Secure database integration.
+
+Never commit `.env` files, passwords, or API secrets to GitHub.
+---
+
+## 🎯 Project Objective
+
+The goal of the Student Attendance System is to replace manual attendance tracking with a centralized digital solution.
+
+By providing dedicated dashboards for administrators, teachers, and students, the platform aims to improve attendance accuracy, simplify record management, and make attendance information easily accessible.
+
+---
+
+## 👨‍💻 Author
+
+**Kanishka**
+
+---
