@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Student Attendance Tracker
 
 A role-based attendance management application built with React, TypeScript, Tailwind CSS, FastAPI, and PostgreSQL. The application uses persisted database records; it does not seed demo users or attendance data.
@@ -60,3 +61,6 @@ The API uses bearer JWT access tokens. Passwords are hashed with Argon2; account
 - `GET /reports/attendance/export?format=csv|xlsx` for downloads
 
 The schema is created on API startup for a new database. For a containerized deployment, run `docker compose up --build -d`, create the first admin with `docker compose exec api python -m app.cli`, and open `http://localhost:5173`. The database port is bound to localhost only. Use managed PostgreSQL backups and a migration tool such as Alembic before production schema evolution. For production, deploy the frontend and API over HTTPS, use a dedicated database role and strong secret key, and restrict network access to PostgreSQL.
+=======
+# Student-Attendance-System
+>>>>>>> origin/main
